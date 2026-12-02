@@ -8,9 +8,10 @@ def main():
 
     while(loop == True):
         print("What do you want to do?")
-        print("1) Read from database")
+        print("1) Search databases")
         print("2) Write to database")
-        print("3) Modidy database")
+        print("3) Modify data in database")
+        print("4) Delete data in database")
         print("0) exit")
         print("please give the number: ")
 
@@ -21,22 +22,29 @@ def main():
            loop = False 
 
         elif (choise == 1):
-            print("1) Owners")
-            print("2) Dogs")
-            print("3) Cats")
+            print("1) Both")
+            print("2) MongoDB (Customer data, Store data and Transaction data)")
+            print("3) PostgreSQL (Product data and Transaction data)")
 
             print("Which database do you want to read from? ")
 
             choise2 = int(input())
+            print("If you do not want to search, just press enter") 
+            customerInfo = input("Give customer name or customer id: ")
+            productInfo = input("Give product name or product id: ")
+            storeInfo = input("Give store name or store id: ")
+            transactionInfo = input("Give transaction id: ")
 
             if (choise2 == 1):
-                postgre.postgreRead("owner")
+                
+                postgre.postgreRead(productInfo, transactionInfo)
+                mongo.mongodbRead(customerInfo, storeInfo, transactionInfo)
 
-            elif (choise2 == 2):
-                mongo.mongodbRead()
+            elif (choise2 == 2):              
+                mongo.mongodbRead(customerInfo, storeInfo, transactionInfo)
 
             elif (choise2 == 3):
-                postgre.postgreRead("cat")
+                postgre.postgreRead(productInfo, transactionInfo)
 
 
         elif(choise == 2):

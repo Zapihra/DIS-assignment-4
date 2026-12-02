@@ -1,8 +1,8 @@
 import psycopg2
 import sys
 
-def connectionOpen(db):
-    conn_string = "host='localhost' dbname='"+db+"' user='postgres' password='password'"
+def connectionOpen():
+    conn_string = "host='localhost' dbname='SalesData' user='postgres' password='Admin'"
 
     try:
         conn = psycopg2.connect(conn_string)
@@ -17,10 +17,10 @@ def connectionClose(conn):
     conn.close()
     return
 
-def fetchInfo(conn, db):
+def fetchInfo(conn):
     cursor = conn.cursor()
     
-    cursor.execute("SELECT * FROM public." + db + "s")
+    cursor.execute("SELECT * FROM public." +  + "s")
     
     records = cursor.fetchall()
 
@@ -30,13 +30,38 @@ def fetchInfo(conn, db):
     return
         
 
-def postgreRead(database):
+def postgreRead(productInfo, transactionInfo):
 
-    conn = connectionOpen(database)
-    fetchInfo(conn, database)
+    conn = connectionOpen()
+    cursor = conn.cursor()
+
+    #cursor.execute("SELECT * FROM public.product")
+
+    if productInfo != "":
+        idCheck = productInfo.split("P")
+            
+        if idCheck[0] == "" and idCheck[1].isdigit():
+            cursor.execute("""SELECT * FROM product WHERE "Product_ID" = (%s)""", (productInfo,))
+        else:
+            cursor.execute("""SELECT * FROM product WHERE "Product_Name" = (%s)""", (productInfo,))
+
+    if transactionInfo != "":
+        cursor.execute("""SELECT * FROM "orderInfo" WHERE "Transaction_ID" = (%s)""", (transactionInfo,))
+
+    records = cursor.fetchall()
+    
+    if len(records) == 1:
+        print(records)
+
+    elif len(records) > 1:
+        for record in records:
+            print(record)
+    else:
+        print("No data")
 
     connectionClose(conn)
     return
+
 
 def postgreWrite(database, info):
     conn = connectionOpen(database)

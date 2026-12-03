@@ -49,7 +49,37 @@ def mongodbRead(customerInfo, storeInfo, transactionInfo):
     
     closeConnection(conn)
 
-openConnection()
+def mongodbReadWide(searchInfo, searchValue):
+    conn = openConnection()
+    db = conn["DIS"]
+    col = db["StoreData"]
+
+    listOfHeaders = [
+    "Transaction_ID", "Order_ID", "Customer_ID", "Customer_Name",
+    "Customer_Age", "Customer_Gender", "Customer_Segment", "Order_Date",
+    "Order_Time", "Sales_Channel", "Store_ID", "Store_Name", "Country", "Region",
+    "City", "Product_ID", "Payment_Method", "Order_Status", "Shipping_Method", "Delivery_Days",
+    "Return_Flag", "Return_Reason", "Sales_Representative", "Promotion_Code",
+    "Customer_Rating", "Inventory_Level", "Order_Year"]
+
+    listOfIntegerHeaders = ["Customer_Age", "Delivery_Days", "Inventory_Level", "Order_Year"]
+
+    if searchInfo in listOfHeaders:
+        if searchValue.isdigit() and searchInfo in listOfIntegerHeaders:
+            searchValue = int(searchValue)
+        else:
+            searchValue = float(searchValue)
+
+        res = list(col.find({searchInfo: searchValue}))
+
+        numCheck = len(res)
+        if  numCheck > 0:
+            for blob in res:
+                print(blob)
+    else:
+        print("No data in MongoDB")
+    
+    closeConnection(conn)
 
 def mongodbWrite(info):
     conn = openConnection()

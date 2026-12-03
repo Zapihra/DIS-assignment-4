@@ -62,6 +62,59 @@ def postgreRead(productInfo, transactionInfo):
     connectionClose(conn)
     return
 
+def postgeReadWide(searchInfo, searchValue):
+
+    conn = connectionOpen()
+    cursor = conn.cursor()
+    listOfHeadersOrderInfo = [
+        "Transaction_ID", "Store_ID", "Payment_Method", 
+        "Order_Status", "Shipping_Method", "Delivery_Days",
+        "Return_Flag", "Return_Reason", "Sales_Representative", "Promotion_Code",
+        "Customer_Rating", "Inventory_Level", "Order_Year"]
+
+    listOfHeadersProduct = [
+        "Product_ID","Product_Name", "Product_Category", "Product_Subcategory",
+        "Quantity", "Unit_Price", "Discount_Percentage", "Sales_Amount", "Cost_Amount",
+        "Profit"]
+
+    listOfIntegerHeaders = ["Quantity", "Delivery_Days","Inventory_Level", "Order_Year"]
+
+    if searchValue.isdigit() and searchInfo in listOfIntegerHeaders:
+        searchValue = int(searchValue)
+    else:
+        searchValue = float(searchValue)
+
+    if searchInfo in listOfHeadersOrderInfo:
+        
+        query = """SELECT * FROM "orderInfo" WHERE "{searchInfo}" = %s""".format(searchInfo=searchInfo)
+        cursor.execute(query, (searchValue,))
+
+        records = cursor.fetchall()
+        
+        if len(records) == 1:
+            print(records)
+        elif len(records) > 1:
+            for record in records:
+                print(record)
+
+    elif searchInfo in listOfHeadersProduct:
+        
+        query = """SELECT * FROM product WHERE "{searchInfo}" = %s""".format(searchInfo=searchInfo)
+        cursor.execute(query, (searchValue,))
+
+        records = cursor.fetchall()
+        
+        if len(records) == 1:
+            print(records)
+        elif len(records) > 1:
+            for record in records:
+                print(record)
+    
+    else:
+        print("No data in postgreSQL")
+
+    connectionClose(conn)
+    return
 
 def postgreWrite(database, info):
     conn = connectionOpen(database)

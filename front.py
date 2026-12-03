@@ -29,21 +29,42 @@ def main():
             print("Which database do you want to read from? ")
 
             choise2 = int(input())
-            print("If you do not want to search, just press enter") 
-            customerInfo = input("Give customer name or customer id: ")
-            productInfo = input("Give product name or product id: ")
-            storeInfo = input("Give store name or store id: ")
-            transactionInfo = input("Give transaction id: ")
+                       
 
             if (choise2 == 1):
-                
-                postgre.postgreRead(productInfo, transactionInfo)
-                mongo.mongodbRead(customerInfo, storeInfo, transactionInfo)
 
-            elif (choise2 == 2):              
+                print("What do you want to search for? ")
+                print("Transaction_ID, Order_ID, Customer_ID, Customer_Name	\n \
+Customer_Age, Customer_Gender, Customer_Segment, Order_Date \n \
+Order_Time, Sales_Channel, Store_ID, Store_Name, Country, Region \n \
+City, Product_ID, Product_Name, Product_Category, Product_Subcategory \n \
+Quantity, Unit_Price, Discount_Percentage, Sales_Amount, Cost_Amount, \n \
+Profit, Payment_Method, Order_Status, Shipping_Method, Delivery_Days \n \
+Return_Flag, Return_Reason, Sales_Representative, Promotion_Code, \n \
+Customer_Rating, Inventory_Level, Order_Year")
+                
+                searchInfo = input("Give header name: ")
+                searchValue = input("Give search value: ")
+
+                print("Searching and printing in both databases for " + searchInfo + " with value " + searchValue)
+                postgre.postgeReadWide(searchInfo, searchValue)
+                mongo.mongodbReadWide(searchInfo, searchValue)
+
+            elif (choise2 == 2):  
+                print("If you do not want to search, just press enter") 
+                customerInfo = input("Give customer name or customer id: ")
+                storeInfo = input("Give store name or store id: ")
+                transactionInfo = input("Give transaction id: ")   
+
                 mongo.mongodbRead(customerInfo, storeInfo, transactionInfo)
 
             elif (choise2 == 3):
+
+                print("If you do not want to search, just press enter")
+                productInfo = input("Give product name or product id: ")
+                storeInfo = input("Give store name or store id: ")
+                transactionInfo = input("Give transaction id: ")
+
                 postgre.postgreRead(productInfo, transactionInfo)
 
 

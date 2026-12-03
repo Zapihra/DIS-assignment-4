@@ -81,12 +81,32 @@ def mongodbReadWide(searchInfo, searchValue):
     
     closeConnection(conn)
 
-def mongodbWrite(info):
+def mongodbWrite(choise, info):
     conn = openConnection()
     db = conn["DIS"]
     col = db["StoreData"]
 
-    col.insert_one({"name": info[0], "breed": info[1], "age": info[2]})
+    if choise == 1:
+
+        res = list(col.find({"Customer_ID": info[1]}))
+
+        if len(res) > 0:
+            print("Customer already exists in database")
+            print("Modify customer by using modify data")
+            #col.update_one({"Customer_ID": info[1]}, {"$push": {"Transaction_ID": info[8], "Order_ID": info[0]}})
+        else:
+            col.insert_one({"Transaction_ID": info[8],"Order_ID": info[0], "Customer_ID": info[1], "Customer_Name": info[2], "Customer_Age": info[3], "Customer_Gender": info[4], "Customer_Segment": info[5], "Order_Date": info[6], "Order_Time": info[7]})
+
+    elif choise == 2:
+
+        res = list(col.find({"Store_ID": info[0]}))
+        if len(res) > 0:
+            print("Store already exists in database")
+            print("Modify store by using modify data")
+        else:
+            col.insert_one({"Store_ID": info[0], "Store_Name": info[1], "Country": info[2], "Region": info[3], "City": info[4]})
+
+    
     closeConnection(conn)
     return
 

@@ -69,32 +69,72 @@ Customer_Rating, Inventory_Level, Order_Year")
 
 
         elif(choise == 2):
-            print("1) Owners")
-            print("2) Dogs")
-            print("3) Cats")
+            print("1) Add Customer")
+            print("2) Add Store")
+            print("3) Add Product")
+            print("4) Add Transaction")
+            print("5) Read from file and add to database")
 
-            print("Which database do you want to write to? ")
-            choise2 = int(input())
+            choise2 = int(input("What do you want to add? "))
 
             if (choise2 == 1):
-                name = input("Owner name: ")
-                email = input("Email: ")
+                order_id = input("Order_ID:")
+                customer_id = input("Customer_ID: ")
+                customer_name = input("Customer_Name: ")
+                customer_age = int(input("Customer_Age: "))
+                customer_gender = input("Customer_Gender: ")
+                customer_segment = input("Customer_Segment: ")
+                order_date = input("Order_Date: ")
+                order_time = input("Order_Time: ")
+                transaction_id = input("Transaction_ID: ")
 
-                postgre.postgreWrite("owner", [name, email])
+                mongo.mongodbWrite(choise2,[order_id, customer_id, customer_name, customer_age, customer_gender, customer_segment, order_date, order_time, transaction_id])
 
             elif (choise2 == 2):
-                name = input("Dog's name: ")
-                breed = input("Dog's breed: ")
-                age = int(input("Dog's age: "))
+                store_ID = input("Store_ID: ")
+                store_Name = input("Store_Name: ")
+                country = input("Country: ")
+                region = input("Region: ")
+                city = input("City: ")
 
-                mongo.mongodbWrite([name, breed, age])
+                mongo.mongodbWrite(choise2, [store_ID, store_Name, country, region, city])
 
             elif (choise2 == 3):
-                name = input("Cat's name: ")
-                breed = input("Cat's breed: ")
-                age = int(input("Cat's age: "))
+                product_ID = input("Product_ID: ")
+                product_Name = input("Product_Name: ")
+                product_Category = input("Product_Category: ")
+                product_Subcategory = input("Product_Subcategory: ")
+                quantity = int(input("Quantity: "))
+                unit_Price = float(input("Unit_Price: "))
+                discount_Percentage = float(input("Discount_Percentage: "))
+                sales_Amount = float(input("Sales_Amount: "))
+                cost_Amount = float(input("Cost_Amount: "))
+                profit = float(input("Profit: "))
 
-                postgre.postgreWrite("cat", [name, breed, age])
+                postgre.postgreWrite(choise2, [product_ID, product_Name, product_Category, product_Subcategory, quantity, unit_Price, discount_Percentage, sales_Amount, cost_Amount, profit])
+
+            elif (choise2 == 4):
+                transaction_ID = input("Transaction_ID: ")
+                store_ID = input("Store_ID: ")
+                product_ID = input("Product_ID: ")
+                payment_Method = input("Payment_Method: ")
+                order_Status = input("Order_Status: ")
+                shipping_Method = input("Shipping_Method: ")
+                delivery_Days = int(input("Delivery_Days: "))
+                return_Flag = input("Return_Flag: ")
+                return_Reason = input("Return_Reason: ")
+                sales_Representative = input("Sales_Representative: ")
+                promotion_Code = input("Promotion_Code: ")
+                customer_Rating = int(input("Customer_Rating: "))
+                inventory_Level = int(input("Inventory_Level: "))
+                order_Year = int(input("Order_Year: "))
+                sales_Channel = input("Sales_Channel: ")
+                
+                # Implement transaction addition logic here
+            
+            elif (choise2 == 5):
+                print("Reading from file and adding to database is not implemented yet")
+                # Implement file reading and database insertion logic here
             
 
         elif(choise == 3):

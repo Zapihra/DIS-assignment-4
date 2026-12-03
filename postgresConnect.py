@@ -70,7 +70,7 @@ def postgeReadWide(searchInfo, searchValue):
         "Transaction_ID", "Store_ID", "Payment_Method", 
         "Order_Status", "Shipping_Method", "Delivery_Days",
         "Return_Flag", "Return_Reason", "Sales_Representative", "Promotion_Code",
-        "Customer_Rating", "Inventory_Level", "Order_Year"]
+        "Customer_Rating", "Inventory_Level", "Order_Year", "Sales_Channel"]
 
     listOfHeadersProduct = [
         "Product_ID","Product_Name", "Product_Category", "Product_Subcategory",
@@ -98,7 +98,7 @@ def postgeReadWide(searchInfo, searchValue):
                 print(record)
 
     elif searchInfo in listOfHeadersProduct:
-        
+
         query = """SELECT * FROM product WHERE "{searchInfo}" = %s""".format(searchInfo=searchInfo)
         cursor.execute(query, (searchValue,))
 

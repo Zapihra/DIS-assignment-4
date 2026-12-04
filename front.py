@@ -3,8 +3,6 @@ import mongodbConnect as mongo
 
 def main():
     loop = True
-    print("Welcome to the assignment 2 code")
-    
 
     while(loop == True):
         print("What do you want to do?")
@@ -130,7 +128,8 @@ Customer_Rating, Inventory_Level, Order_Year")
                 order_Year = int(input("Order_Year: "))
                 sales_Channel = input("Sales_Channel: ")
                 
-                # Implement transaction addition logic here
+                mongo.mongodbWrite(choise2, [transaction_ID, store_ID, product_ID, payment_Method, order_Status, \
+                                             shipping_Method, delivery_Days, return_Flag, return_Reason, sales_Representative, promotion_Code, customer_Rating, inventory_Level, order_Year, sales_Channel])
             
             elif (choise2 == 5):
                 print("Reading from file and adding to database is not implemented yet")

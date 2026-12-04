@@ -3,20 +3,17 @@ from pymongo import MongoClient
 def openConnection():
 
     try: 
-        uri = "mongodb://localhost:27017/"
+        uri = "mongodb://localhost:27018/,localhost:27019?replicaSet=rs0"
         client  = MongoClient(uri)
         
         return client
 
-
     except Exception as e:
         raise Exception(e)
-
 
 def closeConnection(conn):
 
     conn.close()
-
 
 def mongodbRead(customerInfo, storeInfo, transactionInfo):
     conn = openConnection()
@@ -106,6 +103,14 @@ def mongodbWrite(choise, info):
         else:
             col.insert_one({"Store_ID": info[0], "Store_Name": info[1], "Country": info[2], "Region": info[3], "City": info[4]})
 
+    elif choise == 4:
+        res = list(col.find({"Transaction_ID": info[0], "Payment_Method": { "$regex": ".*" }}))
+
+        if len(res) > 0:
+            print("Transaction already exists in database")
+            print("Modify transaction by using modify data")
+        else:
+            col.insert_one({"Transaction_ID": info[0], "Store_ID": info[1], "Product_ID": info[2], "Payment_Method": info[3], "Order_Status": info[4], "Shipping_Method": info[5], "Delivery_Days": info[6], "Return_Flag": info[7], "Return_Reason": info[8], "Sales_Representative": info[9], "Promotion_Code": info[10], "Customer_Rating": info[11], "Inventory_Level": info[12], "Order_Year": info[13], "Sales_Channel": info[14]})
     
     closeConnection(conn)
     return

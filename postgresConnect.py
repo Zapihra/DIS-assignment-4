@@ -116,18 +116,23 @@ def postgeReadWide(searchInfo, searchValue):
     connectionClose(conn)
     return
 
-def postgreWrite(database, info):
-    conn = connectionOpen(database)
-    cur = conn.cursor()
+def postgreWrite(choise, info):
+    conn = connectionOpen()
+    cursor = conn.cursor()
     
-    if database == "owner":
-        cur.execute("INSERT INTO " + database + "s VALUES (%s, %s)", (info[0],info[1]))
-
-    elif database == "cat":
-        cur.execute("INSERT INTO " + database + "s VALUES (%s, %s, %s)", (info[0],info[1], info[2]))
+    query = """SELECT * FROM product WHERE "Product_ID" = %s"""
+    cursor.execute(query, (info[0],))
+    
+    records = cursor.fetchall()
+            
+    if len(records) > 1:
+        print("Product with this ID already exists")
+    else:
+        cursor.execute("""INSERT INTO product ("Product_ID", "Product_Name", "Product_Category", "Product_Subcategory", "Quantity", "Unit_Price", "Discount_Percentage", "Sales_Amount", "Cost_Amount", "Profit") VALUES ({}, {}, {}, {}, {}, {}, {}, {}, {}, {})""",
+        (info[0], info[1], info[2], info[3], info[4], info[5], info[6], info[7], info[8], info[9]))
 
     conn.commit()
-    cur.close()
+    cursor.close()
     connectionClose(conn)
     return
 

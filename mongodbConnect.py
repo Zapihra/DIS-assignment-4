@@ -54,12 +54,12 @@ def mongodbReadWide(searchInfo, searchValue):
     listOfHeaders = [
     "Transaction_ID", "Order_ID", "Customer_ID", "Customer_Name",
     "Customer_Age", "Customer_Gender", "Customer_Segment", "Order_Date",
-    "Order_Time", "Sales_Channel", "Store_ID", "Store_Name", "Country", "Region",
+    "Order_Time", "Store_ID", "Store_Name", "Country", "Region",
     "City", "Product_ID", "Payment_Method", "Order_Status", "Shipping_Method", "Delivery_Days",
     "Return_Flag", "Return_Reason", "Sales_Representative", "Promotion_Code",
-    "Customer_Rating", "Inventory_Level", "Order_Year"]
+    "Customer_Rating", "Inventory_Level"]
 
-    listOfIntegerHeaders = ["Customer_Age", "Delivery_Days", "Inventory_Level", "Order_Year"]
+    listOfIntegerHeaders = ["Customer_Age", "Delivery_Days", "Inventory_Level"]
 
     if searchInfo in listOfHeaders:
         if searchValue.isdigit() and searchInfo in listOfIntegerHeaders:
@@ -90,9 +90,9 @@ def mongodbWrite(choise, info):
         if len(res) > 0:
             print("Customer already exists in database")
             print("Modify customer by using modify data")
-            #col.update_one({"Customer_ID": info[1]}, {"$push": {"Transaction_ID": info[8], "Order_ID": info[0]}})
+            
         else:
-            col.insert_one({"Transaction_ID": info[8],"Order_ID": info[0], "Customer_ID": info[1], "Customer_Name": info[2], "Customer_Age": info[3], "Customer_Gender": info[4], "Customer_Segment": info[5], "Order_Date": info[6], "Order_Time": info[7]})
+            col.insert_one({"Transaction_ID": [info[8]],"Order_ID": [info[0]], "Customer_ID": info[1], "Customer_Name": info[2], "Customer_Age": info[3], "Customer_Gender": info[4], "Customer_Segment": info[5], "Order_Date": info[6], "Order_Time": info[7]})
 
     elif choise == 2:
 
@@ -110,15 +110,25 @@ def mongodbWrite(choise, info):
             print("Transaction already exists in database")
             print("Modify transaction by using modify data")
         else:
-            col.insert_one({"Transaction_ID": info[0], "Store_ID": info[1], "Product_ID": info[2], "Payment_Method": info[3], "Order_Status": info[4], "Shipping_Method": info[5], "Delivery_Days": info[6], "Return_Flag": info[7], "Return_Reason": info[8], "Sales_Representative": info[9], "Promotion_Code": info[10], "Customer_Rating": info[11], "Inventory_Level": info[12], "Order_Year": info[13], "Sales_Channel": info[14]})
+            col.insert_one({"Transaction_ID": info[0], "Store_ID": info[1], "Product_ID": info[2], "Payment_Method": info[3], "Order_Status": info[4], "Shipping_Method": info[5], "Delivery_Days": info[6], "Return_Flag": info[7], "Return_Reason": info[8], "Sales_Representative": info[9], "Promotion_Code": info[10], "Customer_Rating": info[11], "Inventory_Level": info[12]})
     
     closeConnection(conn)
     return
 
-def mongodbUpdate(info):
+def mongodbUpdate(what, choise, info):
     conn = openConnection()
     db = conn["DIS"]
     col = db["StoreData"]
+
+    if what == 1:
+        if choise == 1:
+            col.update_one({"Customer_ID": info[0]}, {"$push": {"Transaction_ID": info[1], "Order_ID": info[2], "Order_Date": info[3], "Order_Time": info[4]}})
+
+        elif choise == 2 :    
+            col.update_one({"Customer_ID": info[0]}, {"$set": {}})
+    #col.update_one({"Customer_ID": info[1]}, {"$push": {"Transaction_ID": info[8], "Order_ID": info[0]}})
+
+
 
     col.update_one({"name": info[0], "age": info[1]}, {"$set": {"name": info[2], "breed": info[3], "age": info[4]}})
 

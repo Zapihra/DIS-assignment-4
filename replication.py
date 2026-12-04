@@ -31,14 +31,14 @@ def replication():
                 print(updateCheck)
 
                 if updateCheck is not None:
-                    pgCursor.execute("""INSERT INTO "orderInfo" ("Payment_Method", "Order_Status", "Shipping_Method", \
+                    pgCursor.execute("""INSERT INTO "transactionInfo" ("Payment_Method", "Order_Status", "Shipping_Method", \
                         "Delivery_Days", "Return_Flag", "Return_Reason", "Sales_Representative", "Promotion_Code", \
-                            "Customer_Rating", "Inventory_Level", "Transaction_ID", "Store_ID", "Order_Year", \
-                            "Sales_Channel", "Product_ID") VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
+                            "Customer_Rating", "Inventory_Level", "Transaction_ID", "Store_ID", "Product_ID") \
+                                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
                     (doc["Payment_Method"], doc["Order_Status"], doc["Shipping_Method"], int(doc["Delivery_Days"]), \
                      doc["Return_Flag"], doc["Return_Reason"], doc["Sales_Representative"], doc["Promotion_Code"], \
                      float(doc["Customer_Rating"]), int(doc["Inventory_Level"]), doc["Transaction_ID"],doc["Store_ID"], \
-                     int(doc["Order_Year"]), doc["Sales_Channel"], doc["Product_ID"]))
+                     doc["Product_ID"]))
 
             elif operationType == "update": 
                 pass

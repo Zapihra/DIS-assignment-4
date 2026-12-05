@@ -1,5 +1,6 @@
 import postgresConnect as postgre
 import mongodbConnect as mongo
+import csv
 
 def main():
     loop = True
@@ -141,7 +142,37 @@ Customer_Rating, Inventory_Level, Order_Year")
             
             elif (choise2 == 6):
                 print("Reading from file and adding to database is not implemented yet")
-                # Implement file reading and database insertion logic here
+                newFile = input("Give csv file name with its location: ")
+
+                #####
+                #####
+                #generated with AI -> ChatGPT
+                
+                with open(newFile, "r", newline="", encoding="utf-8") as file:
+                    reader = csv.DictReader(file)
+                    i = 0
+                    for row in reader:
+                
+                #####
+                #####
+                        i = i + 1
+                        mongo.mongodbWrite(1, [row["Order_ID"], row["Customer_ID"], row["Customer_Name"], row["Customer_Age"], \
+                                               row["Customer_Gender"], row["Customer_Segment"], row["Order_Date"], row["Order_Time"], row["Transaction_ID"]])
+
+                        mongo.mongodbWrite(2, [row["Store_ID"], row["Store_Name"], row["Country"], row["Region"], row["City"]])
+                        
+                        postgre.postgreWrite(3, [row["Product_ID"], row["Product_Name"], row["Product_Category"], row["Product_Subcategory"], row["Quantity"]])
+
+                        mongo.mongodbWrite(4, [row["Transaction_ID"], row["Store_ID"], row["Product_ID"], row["Payment_Method"], row["Order_Status"], \
+                                               row["Shipping_Method"], row["Delivery_Days"], row["Return_Flag"], row["Return_Reason"], row["Sales_Representative"], \
+                                                row["Promotion_Code"], row["Customer_Rating"], row["Inventory_Level"]])
+
+                        postgre.postgreWrite(5, [row["Order_ID"], row["Unit_Price"], row["Discount_Percentage"], row["Sales_Amount"], row["Cost_Amount"], \
+                                                 row["Profit"], row["Order_Year"], row["Sales_Channel"], row["Product_ID"]])
+
+                        
+                        if i == 20:
+                            break
             
 
         elif(choise == 3):

@@ -188,7 +188,7 @@ Customer_Rating, Inventory_Level, Order_Year")
                 product_Subcategory = input("New Product_Subcategory")
                 quantity = input("New Quantity: ")
 
-                postgre.postgreUpdate(choise2, [product_ID, product_Name, quantity, unit_Price, discount_Percentage])
+                postgre.postgreUpdate(choise2, [product_ID, product_Name, product_Category, product_Subcategory, quantity])
 
             elif (choise2 == 3):
                 store_ID = input("Store_ID: ")
@@ -277,7 +277,7 @@ Customer_Rating, Inventory_Level, Order_Year")
                 order_ID = input("Give order_ID: ")
                 product_ID = input("Give product_ID: ")
 
-                postgre.postgreDelete(choise2, order_ID, product_ID)
+                postgre.postgreDelete(choise2, product_ID, order_ID)
 
 
 

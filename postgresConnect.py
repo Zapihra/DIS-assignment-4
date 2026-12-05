@@ -87,7 +87,7 @@ def postgeReadWide(searchInfo, searchValue):
 
     if searchValue.isdigit() and searchInfo in listOfIntegerHeaders:
         searchValue = int(searchValue)
-    else:
+    elif searchValue.isdigit():
         searchValue = float(searchValue)
 
     if searchInfo in listOfHeadersTransactionInfo:
@@ -134,11 +134,11 @@ def postgreWrite(choise, info):
         if len(records) > 1:
             print("Product with this ID already exists")
         else:
-            cursor.execute("""INSERT INTO product ("Product_ID", "Product_Name", "Product_Category", "Product_Subcategory", "Quantity") VALUES ({}, {}, {}, {}, {})""",
+            cursor.execute("""INSERT INTO product ("Product_ID", "Product_Name", "Product_Category", "Product_Subcategory", "Quantity") VALUES (%s, %s, %s, %s, %s)""",
             (info[0], info[1], info[2], info[3], info[4]))
 
     if choise == 5:
-        query = """SELECT * FROM "orderInfo" WHERE "Order_ID" = %s AND "Product_ID = %s"""
+        query = """SELECT * FROM "orderInfo" WHERE "Order_ID" = (%s) AND "Product_ID" = (%s)"""
         cursor.execute(query, (info[0], info[8]))
 
         records = cursor.fetchall()
@@ -167,15 +167,14 @@ def postgreUpdate(choise, info):
         if len(records) == 0:
             print("Product with this ID doesn't exist")
         else:
-            query = """UPDATE product SET "Product_Name" = (%s), "Quantity" = (%s), "Unit_Price" = (%s), \
-                "Discount_Percentage" = (%s) WHERE "Product_ID" = (%s)"""
+            query = """UPDATE product SET "Product_Name" = (%s), "Product_Category" = (%s), "Product_Subcategory" = (%s), "Quantity" = (%s) WHERE "Product_ID" = (%s)"""
 
             cur.execute(query, (info[1], info[2], info[3], info[4], info[0]))
 
     elif choise == 4:
         #order
 
-        query = """SELECT * FROM "orderInfo" WHERE "Order_ID" = %s AND "Product_ID = %s"""
+        query = """SELECT * FROM "orderInfo" WHERE "Order_ID" = %s AND "Product_ID" = %s"""
         cur.execute(query, (info[0], info[8]))
 
         records = cur.fetchall()
@@ -183,9 +182,7 @@ def postgreUpdate(choise, info):
         if len(records) == 0:
             print("Order with this ID and product doesn't exist")
         else:
-            query = """UPDATE "orderInfo" SET "Unit_Price" = (%s), "Discount_Percentage = (%s), "Sales_Amount" = (%s) \
-                "Cost_Amount" = (%s), "Profit" = (%s), "Order_Year" = (%s), "Sales_Channel" = (%s)\
-                    WHERE "Order_ID" = (%s) AND "Poduct_ID" = (%s)"""
+            query = """UPDATE "orderInfo" SET "Unit_Price" = (%s), "Discount_Percentage" = (%s), "Sales_Amount" = (%s), "Cost_Amount" = (%s), "Profit" = (%s), "Order_Year" = (%s), "Sales_Channel" = (%s) WHERE "Order_ID" = (%s) AND "Product_ID" = (%s)"""
             cur.execute(query, (info[1], info[2], info[3], info[4], info[5], info[6], info[7], info[0], info[8]))
 
     conn.commit()

@@ -64,7 +64,7 @@ def mongodbReadWide(searchInfo, searchValue):
     if searchInfo in listOfHeaders:
         if searchValue.isdigit() and searchInfo in listOfIntegerHeaders:
             searchValue = int(searchValue)
-        else:
+        elif searchValue.isdigit():
             searchValue = float(searchValue)
 
         res = list(col.find({searchInfo: searchValue}))

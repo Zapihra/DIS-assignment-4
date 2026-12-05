@@ -92,7 +92,7 @@ def mongodbWrite(choise, info):
             print("Modify customer by using modify data")
             
         else:
-            col.insert_one({"Transaction_ID": [info[8]],"Order_ID": [info[0]], "Customer_ID": info[1], "Customer_Name": info[2], "Customer_Age": info[3], "Customer_Gender": info[4], "Customer_Segment": info[5], "Order_Date": info[6], "Order_Time": info[7]})
+            col.insert_one({"Transaction_ID": [info[8]],"Order_ID": [info[0]], "Customer_ID": info[1], "Customer_Name": info[2], "Customer_Age": info[3], "Customer_Gender": info[4], "Customer_Segment": info[5], "Order_Date": [info[6]], "Order_Time": [info[7]]})
 
     elif choise == 2:
 
@@ -121,20 +121,48 @@ def mongodbUpdate(table, choise, info):
     col = db["StoreData"]
 
     if table == 1:
+        #customer
         if choise == 1:
+            #adding new transaction and order
             col.update_one({"Customer_ID": info[0]}, {"$push": {"Transaction_ID": info[1], "Order_ID": info[2], "Order_Date": info[3], "Order_Time": info[4]}})
 
-        elif choise == 2 :    
-            col.update_one({"Customer_ID": info[0]}, {"$set": {}})
-    #col.update_one({"Customer_ID": info[1]}, {"$push": {"Transaction_ID": info[8], "Order_ID": info[0]}})
+        elif choise == 2 : 
+            #changing other info   
+            col.update_one({"Customer_ID": info[0]}, {"$set": {"Customer_Name": info[1], "Customer_Age": info[2], "Customer_Gender": info[3], "Customer_Segment": info[4]}})
 
+    elif table == 3:
+        #store
+        col.update_one({"Store_ID": info[0]}, {"$set": {"Store_Name": info[1], "Country": info[2], "Region": info[3], "City": info[4]}})
+            
+    elif table == 5:
+        #transaction
+        if choise == 1:
+            col.update_one({"Transaction_ID": info[0], "Product_ID": info [1]}, {"$set": {"Order_Status": info[2], "Shipping_Method": info[3], "Delivery_Days": info[4], "Return_Flag": info[5], "Return_Reason": info[6]}})
 
-
-    #col.update_one({"name": info[0], "age": info[1]}, {"$set": {"name": info[2], "breed": info[3], "age": info[4]}})
+        elif choise == 2:
+            col.update_one({"Transaction_ID": info[0], "Product_ID": info [1]}, {"$set": {"Payment_Method": info[2], "Sales_Representative": info[3], "Promotion_Code": info[4], "Customer_Rating": info[5], "Inventory_Level": info[6]}})
 
     closeConnection(conn)
     return
 
-def mongodbDelete():
+def mongodbDelete(choise, ID1, ID2):
+    conn = openConnection()
+    db = conn["DIS"]
+    col = db["StoreData"]
 
+    if choise == 1:
+        #customer
+        pass
+
+    elif choise == 2:
+        #store
+        pass
+
+    elif choise == 4:
+        #transaction
+        pass
+
+
+
+    closeConnection(conn)
     return

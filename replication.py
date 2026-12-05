@@ -15,7 +15,7 @@ def replication():
     pgCursor = postgreConn.cursor()
 
     pipeline = [
-    {"$match": {"operationType": {"$in": ["insert", "update", "replace", "delete"]}}}]
+    {"$match": {"operationType": {"$in": ["insert", "update", "delete"]}}}]
 
 
     with col.watch(pipeline, full_document='updateLookup') as stream:

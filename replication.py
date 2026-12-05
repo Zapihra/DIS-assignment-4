@@ -17,35 +17,52 @@ def replication():
     pipeline = [
     {"$match": {"operationType": {"$in": ["insert", "update", "delete"]}}}]
 
-
-    with col.watch(pipeline, full_document='updateLookup') as stream:
+    with col.watch(pipeline, full_document='updateLookup', full_document_before_change= 'required') as stream:
         for change in stream:
 
             #print("Change detected in MongoDB:")
-            operationType = change["operationType"]
+            operationType = change.get("operationType")
             doc = change.get("fullDocument", {})
-            print(doc)
-
+            
             if operationType == "insert":
                 updateCheck = doc.get("Product_ID")
-                print(updateCheck)
+                print("insert " + updateCheck)
 
                 if updateCheck is not None:
                     pgCursor.execute("""INSERT INTO "transactionInfo" ("Payment_Method", "Order_Status", "Shipping_Method", \
                         "Delivery_Days", "Return_Flag", "Return_Reason", "Sales_Representative", "Promotion_Code", \
                             "Customer_Rating", "Inventory_Level", "Transaction_ID", "Store_ID", "Product_ID") \
-                                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
+                                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
                     (doc["Payment_Method"], doc["Order_Status"], doc["Shipping_Method"], int(doc["Delivery_Days"]), \
                      doc["Return_Flag"], doc["Return_Reason"], doc["Sales_Representative"], doc["Promotion_Code"], \
                      float(doc["Customer_Rating"]), int(doc["Inventory_Level"]), doc["Transaction_ID"],doc["Store_ID"], \
                      doc["Product_ID"]))
 
             elif operationType == "update": 
-                pass
 
+                updateCheck = doc.get("Product_ID")
+                print(doc)
+                print("update " + updateCheck)
+
+                if updateCheck is not None:
+                    query =  """UPDATE "transactionInfo" SET "Payment_Method"= (%s), "Order_Status"= (%s), "Shipping_Method"= (%s), \
+                        "Delivery_Days"= (%s), "Return_Flag"= (%s), "Return_Reason"= (%s), "Sales_Representative"= (%s), "Promotion_Code"= (%s), \
+                            "Customer_Rating"= (%s), "Inventory_Level"= (%s) WHERE "Transaction_ID"= (%s) AND "Product_ID"= (%s) """
+
+                    pgCursor.execute(query,((doc["Payment_Method"], doc["Order_Status"], doc["Shipping_Method"], int(doc["Delivery_Days"]), \
+                                         doc["Return_Flag"], doc["Return_Reason"], doc["Sales_Representative"], doc["Promotion_Code"], \
+                                         float(doc["Customer_Rating"]), int(doc["Inventory_Level"]), doc["Transaction_ID"], \
+                                         doc["Product_ID"])))
+                    
             elif operationType == "delete":
-                pass
-
+                preImage = change.get("fullDocumentBeforeChange", {})
+                
+                productId = preImage.get("Product_ID")
+                print("delete " + productId)
+                if preImage and productId:
+                    query = """DELETE FROM "transactionInfo" WHERE "Product_ID" = (%s) AND "Transaction_ID" = (%s)"""
+                    pgCursor.execute(query, (productId, preImage.get("Transaction_ID")))
+                
             postgreConn.commit()
 
     mongoConn.close()

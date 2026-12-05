@@ -119,9 +119,8 @@ Customer_Rating, Inventory_Level, Order_Year")
                 return_Reason = input("Return_Reason: ")
                 sales_Representative = input("Sales_Representative: ")
                 promotion_Code = input("Promotion_Code: ")
-                customer_Rating = int(input("Customer_Rating: "))
+                customer_Rating = float(input("Customer_Rating: "))
                 inventory_Level = int(input("Inventory_Level: "))
-                
                 
                 mongo.mongodbWrite(choise2, [transaction_ID, store_ID, product_ID, payment_Method, order_Status, \
                                              shipping_Method, delivery_Days, return_Flag, return_Reason, sales_Representative, promotion_Code, customer_Rating, inventory_Level])
@@ -220,6 +219,8 @@ Customer_Rating, Inventory_Level, Order_Year")
                 product_ID = input("Give the wanted Product_ID")
                 print("1) Change order_status, shipping method, delivery days, return flag and return reason")
                 print("2) Change payment method, sales representative, promotion code, customer rating and inventory level")
+
+                choise3 = int(input("What do you want to change? "))
                 
                 if choise3 == 1:
                     
@@ -241,8 +242,6 @@ Customer_Rating, Inventory_Level, Order_Year")
 
                     mongo.mongodbUpdate(choise2, choise3, [transaction_ID, product_ID, payment_Method, sales_Representative, promotion_Code, customer_Rating, inventory_Level])
 
-
-                    
         elif (choise == 4):
 
             print("1) Delete Customer")
@@ -251,7 +250,7 @@ Customer_Rating, Inventory_Level, Order_Year")
             print("4) Delete Transaction")
             print("5) Delete Order")
 
-            choise2 = input("What do you want to do? ")
+            choise2 = int(input("What do you want to do? "))
 
             if choise2 == 1:
                 customer_ID = input("Give customer ID: ")
@@ -280,7 +279,6 @@ Customer_Rating, Inventory_Level, Order_Year")
 
                 postgre.postgreDelete(choise2, order_ID, product_ID)
 
-            pass
 
 
 main()

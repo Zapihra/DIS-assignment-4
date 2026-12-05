@@ -199,13 +199,13 @@ def postgreDelete(choise, ID1, ID2):
 
     if choise == 3:
         #product
-        query = """DELETE FROM product WHERE "Product_ID" == (%s)"""
-        cur.execute(query, ID1)
+        query = """DELETE FROM product WHERE "Product_ID" = (%s)"""
+        cur.execute(query, (ID1,))
 
     elif choise == 5:
         #order
-        query = """DELETE FROM "orderInfo" WHERE "Product_ID" == (%s) AND "Order_ID" = (%s)"""
-        cur.execute(query, ID1, ID2)
+        query = """DELETE FROM "orderInfo" WHERE "Product_ID" = (%s) AND "Order_ID" = (%s)"""
+        cur.execute(query, (ID1, ID2))
 
     conn.commit()
     connectionClose(conn)

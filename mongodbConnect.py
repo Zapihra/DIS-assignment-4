@@ -115,12 +115,12 @@ def mongodbWrite(choise, info):
     closeConnection(conn)
     return
 
-def mongodbUpdate(what, choise, info):
+def mongodbUpdate(table, choise, info):
     conn = openConnection()
     db = conn["DIS"]
     col = db["StoreData"]
 
-    if what == 1:
+    if table == 1:
         if choise == 1:
             col.update_one({"Customer_ID": info[0]}, {"$push": {"Transaction_ID": info[1], "Order_ID": info[2], "Order_Date": info[3], "Order_Time": info[4]}})
 
@@ -130,7 +130,11 @@ def mongodbUpdate(what, choise, info):
 
 
 
-    col.update_one({"name": info[0], "age": info[1]}, {"$set": {"name": info[2], "breed": info[3], "age": info[4]}})
+    #col.update_one({"name": info[0], "age": info[1]}, {"$set": {"name": info[2], "breed": info[3], "age": info[4]}})
 
     closeConnection(conn)
+    return
+
+def mongodbDelete():
+
     return

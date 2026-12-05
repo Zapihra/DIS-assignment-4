@@ -156,13 +156,18 @@ def postgreUpdate(database, info):
     conn = connectionOpen(database)
     cur = conn.cursor()
 
-    if database == "owner":
-        cur.execute("UPDATE " + database +"s SET name = (%s), email = (%s) WHERE email = (%s)", (info[1], info[2], info[0]))
+    #if database == "owner":
+    #    cur.execute("UPDATE " + database +"s SET name = (%s), email = (%s) WHERE email = (%s)", (info[1], info[2], info[0]))
 
-    if database == "cat":
-        cur.execute("UPDATE " + database +"s SET name = (%s), breed = (%s), age = (%s) WHERE name = (%s) AND age = (%s)", (info[2], info[3], info[4], info[0], info[1]))
+    #if database == "cat":
+    #    cur.execute("UPDATE " + database +"s SET name = (%s), breed = (%s), age = (%s) WHERE name = (%s) AND age = (%s)", (info[2], info[3], info[4], info[0], info[1]))
+
 
     conn.commit()
     cur.close()
     connectionClose(conn)
+    return
+
+def postgreDelete(choise):
+
     return

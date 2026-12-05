@@ -60,7 +60,7 @@ Customer_Rating, Inventory_Level, Order_Year")
 
                 print("If you do not want to search, just press enter")
                 productInfo = input("Give product name or product id: ")
-                orderInfo = input("Give order id and product id: ")
+                orderInfo = input("Give order id or product id: ")
                 transactionInfo = input("Give transaction id: ")
 
                 postgre.postgreRead(productInfo, orderInfo, transactionInfo)
@@ -199,7 +199,6 @@ Customer_Rating, Inventory_Level, Order_Year")
                 city = input("City: ")                
                 
                 mongo.mongodbUpdate(choise2, None, [store_ID, store_Name, country, region, city])
-                
 
             elif (choise2 == 4):
 
@@ -216,20 +215,72 @@ Customer_Rating, Inventory_Level, Order_Year")
                 postgre.postgreUpdate(choise2, [order_ID,unit_Price,discount_Percentage,sales_Amount,cost_Amount,profit, order_Year, sales_Channel, product_ID])
 
             elif (choise2 == 5):
-                transaction_ID = input("Transaction_ID: ")
                 
-                payment_Method = input("Payment_Method: ")
-                order_Status = input("Order_Status: ")
-                shipping_Method = input("Shipping_Method: ")
-                delivery_Days = int(input("Delivery_Days: "))
-                return_Flag = input("Return_Flag: ")
-                return_Reason = input("Return_Reason: ")
-                sales_Representative = input("Sales_Representative: ")
-                promotion_Code = input("Promotion_Code: ")
-                customer_Rating = int(input("Customer_Rating: "))
-                inventory_Level = int(input("Inventory_Level: "))
+                transaction_ID = input("Give the wanted Transaction_ID: ")
+                product_ID = input("Give the wanted Product_ID")
+                print("1) Change order_status, shipping method, delivery days, return flag and return reason")
+                print("2) Change payment method, sales representative, promotion code, customer rating and inventory level")
+                
+                if choise3 == 1:
+                    
+                    order_Status = input("Order_Status: ")
+                    shipping_Method = input("Shipping_Method: ")
+                    delivery_Days = int(input("Delivery_Days: "))
+                    return_Flag = input("Return_Flag: ")
+                    return_Reason = input("Return_Reason: ")
 
-                mongo.mongodbUpdate(choise2, choise3, [transaction_ID, store_ID, product_ID, payment_Method, order_Status, \
-                                             shipping_Method, delivery_Days, return_Flag, return_Reason, sales_Representative, promotion_Code, customer_Rating, inventory_Level])
+                    mongo.mongodbUpdate(choise2, choise3, [transaction_ID, product_ID, order_Status, shipping_Method, delivery_Days, return_Flag, return_Reason])
+
+                elif choise3 == 2:
+
+                    payment_Method = input("Payment_Method: ")
+                    sales_Representative = input("Sales_Representative: ")
+                    promotion_Code = input("Promotion_Code: ")
+                    customer_Rating = int(input("Customer_Rating: "))
+                    inventory_Level = int(input("Inventory_Level: "))
+
+                    mongo.mongodbUpdate(choise2, choise3, [transaction_ID, product_ID, payment_Method, sales_Representative, promotion_Code, customer_Rating, inventory_Level])
+
+
+                    
+        elif (choise == 4):
+
+            print("1) Delete Customer")
+            print("2) Delete Store")
+            print("3) Delete Product")
+            print("4) Delete Transaction")
+            print("5) Delete Order")
+
+            choise2 = input("What do you want to do? ")
+
+            if choise2 == 1:
+                customer_ID = input("Give customer ID: ")
+
+                mongo.mongodbDelete(choise2, customer_ID, None)
+
+            elif choise2 == 2:
+                store_ID = input("Give store ID: ")
+
+                mongo.mongodbDelete(choise2, store_ID, None)
+
+            elif choise2 == 3:
+                product_ID = input("Give product_ID: ")
+
+                postgre.postgreDelete(choise2, product_ID, None)
+
+            elif choise2 == 4:
+                transaction_ID = input("Give transaction_ID: ")
+                product_ID = input("Give product_ID: ")
+
+                mongo.mongodbDelete(choise2, transaction_ID, product_ID)
+
+            elif choise2 == 5:
+                order_ID = input("Give order_ID: ")
+                product_ID = input("Give product_ID: ")
+
+                postgre.postgreDelete(choise2, order_ID, product_ID)
+
+            pass
+
 
 main()

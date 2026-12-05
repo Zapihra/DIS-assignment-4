@@ -152,17 +152,15 @@ def mongodbDelete(choise, ID1, ID2):
 
     if choise == 1:
         #customer
-        pass
+        col.delete_one({"Customer_ID": ID1})
 
     elif choise == 2:
         #store
-        pass
+        col.delete_one({"Store_ID": ID1})
 
     elif choise == 4:
         #transaction
-        pass
-
-
+        col.delete_one({"Transaction_ID": ID1, "Product_ID":ID2})
 
     closeConnection(conn)
     return

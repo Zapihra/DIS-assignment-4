@@ -46,9 +46,6 @@ def replication():
             elif operationType == "delete":
                 pass
 
-            elif operationType == "replace":
-                pass
-
             postgreConn.commit()
 
     mongoConn.close()

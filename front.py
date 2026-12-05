@@ -202,8 +202,8 @@ Customer_Rating, Inventory_Level, Order_Year")
 
             elif (choise2 == 4):
 
-                order_ID = input("Order_ID:")
-                product_ID = input("Product_ID: ")
+                order_ID = input("What is the Order_ID you want to modify: ")
+                product_ID = input("What is the Product_ID you want to modify: ")
                 unit_Price = float(input("Unit_Price: "))
                 discount_Percentage = float(input("Discount_Percentage: "))
                 sales_Amount = float(input("Sales_Amount: "))

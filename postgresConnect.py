@@ -141,27 +141,53 @@ def postgreWrite(choise, info):
         query = """SELECT * FROM "orderInfo" WHERE "Order_ID" = %s AND "Product_ID = %s"""
         cursor.execute(query, (info[0], info[8]))
 
+        records = cursor.fetchall()
+
         if len(records) > 1:
             print("Order with this ID and product already exists")
         else:
             cursor.execute("""INSERT INTO "orderInfo" ("Order_ID", "Unit_Price", "Discount_Percentage", "Sales_Amount", "Cost_Amount", "Profit", "Order_Year", "Sales_Channel", "Product_ID") \
-                VALUES ({}, {}, {}, {}, {}, {}, {}, {}, {})""", (info[0], info[1], info[2], info[3], info[4], info[5], info[6], info[7], info[8]))
+                VALUES ((%s), (%s), (%s), (%s), (%s), (%s), (%s), (%s), (%s))""", (info[0], info[1], info[2], info[3], info[4], info[5], info[6], info[7], info[8]))
 
     conn.commit()
     cursor.close()
     connectionClose(conn)
     return
 
-def postgreUpdate(database, info):
-    conn = connectionOpen(database)
+def postgreUpdate(choise, info):
+    conn = connectionOpen()
     cur = conn.cursor()
 
-    #if database == "owner":
-    #    cur.execute("UPDATE " + database +"s SET name = (%s), email = (%s) WHERE email = (%s)", (info[1], info[2], info[0]))
+    if choise == 2:
+        #Product
+        query = """SELECT * FROM product WHERE "Product_ID" = %s"""
+        cur.execute(query, (info[0],))
+            
+        records = cur.fetchall()
+                        
+        if len(records) == 0:
+            print("Product with this ID doesn't exist")
+        else:
+            query = """UPDATE product SET "Product_Name" = (%s), "Quantity" = (%s), "Unit_Price" = (%s), \
+                "Discount_Percentage" = (%s) WHERE "Product_ID" = (%s)"""
 
-    #if database == "cat":
-    #    cur.execute("UPDATE " + database +"s SET name = (%s), breed = (%s), age = (%s) WHERE name = (%s) AND age = (%s)", (info[2], info[3], info[4], info[0], info[1]))
+            cur.execute(query, (info[1], info[2], info[3], info[4], info[0]))
 
+    elif choise == 4:
+        #order
+
+        query = """SELECT * FROM "orderInfo" WHERE "Order_ID" = %s AND "Product_ID = %s"""
+        cur.execute(query, (info[0], info[8]))
+
+        records = cur.fetchall()
+        
+        if len(records) == 0:
+            print("Order with this ID and product doesn't exist")
+        else:
+            query = """UPDATE "orderInfo" SET "Unit_Price" = (%s), "Discount_Percentage = (%s), "Sales_Amount" = (%s) \
+                "Cost_Amount" = (%s), "Profit" = (%s), "Order_Year" = (%s), "Sales_Channel" = (%s)\
+                    WHERE "Order_ID" = (%s) AND "Poduct_ID" = (%s)"""
+            cur.execute(query, (info[1], info[2], info[3], info[4], info[5], info[6], info[7], info[0], info[8]))
 
     conn.commit()
     cur.close()

@@ -150,7 +150,6 @@ def postgreWrite(choise, info):
                 VALUES ((%s), (%s), (%s), (%s), (%s), (%s), (%s), (%s), (%s))""", (info[0], info[1], info[2], info[3], info[4], info[5], info[6], info[7], info[8]))
 
     conn.commit()
-    cursor.close()
     connectionClose(conn)
     return
 
@@ -190,7 +189,6 @@ def postgreUpdate(choise, info):
             cur.execute(query, (info[1], info[2], info[3], info[4], info[5], info[6], info[7], info[0], info[8]))
 
     conn.commit()
-    cur.close()
     connectionClose(conn)
     return
 
@@ -209,5 +207,7 @@ def postgreDelete(choise, ID1, ID2):
         query = """DELETE FROM "orderInfo" WHERE "Product_ID" == (%s) AND "Order_ID" = (%s)"""
         cur.execute(query, ID1, ID2)
 
+    conn.commit()
+    connectionClose(conn)
 
     return

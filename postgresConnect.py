@@ -194,6 +194,20 @@ def postgreUpdate(choise, info):
     connectionClose(conn)
     return
 
-def postgreDelete(choise):
+def postgreDelete(choise, ID1, ID2):
+
+    conn = connectionOpen()
+    cur = conn.cursor()
+
+    if choise == 3:
+        #product
+        query = """DELETE FROM product WHERE "Product_ID" == (%s)"""
+        cur.execute(query, ID1)
+
+    elif choise == 5:
+        #order
+        query = """DELETE FROM "orderInfo" WHERE "Product_ID" == (%s) AND "Order_ID" = (%s)"""
+        cur.execute(query, ID1, ID2)
+
 
     return

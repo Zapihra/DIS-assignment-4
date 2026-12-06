@@ -312,6 +312,4 @@ Customer_Rating, Inventory_Level, Order_Year")
 
                 postgre.postgreDelete(choise2, product_ID, order_ID)
 
-
-
 main()

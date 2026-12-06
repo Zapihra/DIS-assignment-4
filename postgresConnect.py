@@ -76,12 +76,11 @@ def postgeReadWide(searchInfo, searchValue):
         "Customer_Rating", "Inventory_Level"]
 
     listOfHeadersProduct = [
-        "Product_ID","Product_Name", "Product_Category", "Product_Subcategory",
-        "Quantity"]
+        "Product_ID","Product_Name", "Product_Category", "Product_Subcategory"]
 
     listOfHeadersOrderInfo = [
         "Order_ID", "Unit_Price", "Discount_Percentage", "Sales_Amount", "Cost_Amount",
-        "Profit", "Order_Year", "Sales_Channel"]
+        "Profit", "Order_Year", "Sales_Channel", "Quantity"]
 
     listOfIntegerHeaders = ["Quantity", "Delivery_Days","Inventory_Level", "Order_Year"]
 
@@ -95,28 +94,42 @@ def postgeReadWide(searchInfo, searchValue):
         query = """SELECT * FROM "transactionInfo" WHERE "{searchInfo}" = %s""".format(searchInfo=searchInfo)
         cursor.execute(query, (searchValue,))
 
-    elif searchInfo in listOfHeadersProduct:
+        records = cursor.fetchall()
+                
+        if len(records) == 1:
+            print(records)
+        elif len(records) > 1:
+            for record in records:
+                print(record)
+
+    if searchInfo in listOfHeadersProduct:
 
         query = """SELECT * FROM product WHERE "{searchInfo}" = %s""".format(searchInfo=searchInfo)
-        cursor.execute(query, (searchValue,))   
+        cursor.execute(query, (searchValue,)) 
 
-    elif searchInfo in listOfHeadersOrderInfo:
+        records = cursor.fetchall()
+                
+        if len(records) == 1:
+            print(records)
+        elif len(records) > 1:
+            for record in records:
+                print(record)
+
+    if searchInfo in listOfHeadersOrderInfo:
 
         query = """SELECT * FROM "orderInfo" WHERE "{searchInfo}" = %s""".format(searchInfo=searchInfo)
         cursor.execute(query, (searchValue))
 
-    else:
-        print("No data in postgreSQL")
-        connectionClose(conn)
-        return
+        records = cursor.fetchall()
+                
+        if len(records) == 1:
+            print(records)
+        elif len(records) > 1:
+            for record in records:
+                print(record)    
 
-    records = cursor.fetchall()
-            
-    if len(records) == 1:
-        print(records)
-    elif len(records) > 1:
-        for record in records:
-            print(record)
+    elif searchInfo not in listOfHeadersTransactionInfo and searchInfo not in listOfHeadersProduct and searchInfo not in listOfHeadersOrderInfo:
+        print("No data in postgreSQL")
 
     connectionClose(conn)
     return
@@ -134,20 +147,20 @@ def postgreWrite(choise, info):
         if len(records) > 1:
             print("Product with this ID already exists")
         else:
-            cursor.execute("""INSERT INTO product ("Product_ID", "Product_Name", "Product_Category", "Product_Subcategory", "Quantity") VALUES (%s, %s, %s, %s, %s)""",
+            cursor.execute("""INSERT INTO product ("Product_ID", "Product_Name", "Product_Category", "Product_Subcategory") VALUES (%s, %s, %s, %s)""",
             (info[0], info[1], info[2], info[3], info[4]))
 
     if choise == 5:
         query = """SELECT * FROM "orderInfo" WHERE "Order_ID" = (%s) AND "Product_ID" = (%s)"""
-        cursor.execute(query, (info[0], info[8]))
+        cursor.execute(query, (info[0], info[9]))
 
         records = cursor.fetchall()
 
         if len(records) > 1:
             print("Order with this ID and product already exists")
         else:
-            cursor.execute("""INSERT INTO "orderInfo" ("Order_ID", "Unit_Price", "Discount_Percentage", "Sales_Amount", "Cost_Amount", "Profit", "Order_Year", "Sales_Channel", "Product_ID") \
-                VALUES ((%s), (%s), (%s), (%s), (%s), (%s), (%s), (%s), (%s))""", (info[0], info[1], info[2], info[3], info[4], info[5], info[6], info[7], info[8]))
+            cursor.execute("""INSERT INTO "orderInfo" ("Order_ID", "Unit_Price", "Discount_Percentage", "Sales_Amount", "Cost_Amount", "Profit", "Order_Year", "Sales_Channel", "Quantity", "Product_ID") \
+                VALUES ((%s), (%s), (%s), (%s), (%s), (%s), (%s), (%s), (%s), (%s))""", (info[0], info[1], info[2], info[3], info[4], info[5], info[6], info[7], info[8], info[9]))
 
     conn.commit()
     connectionClose(conn)
@@ -167,23 +180,23 @@ def postgreUpdate(choise, info):
         if len(records) == 0:
             print("Product with this ID doesn't exist")
         else:
-            query = """UPDATE product SET "Product_Name" = (%s), "Product_Category" = (%s), "Product_Subcategory" = (%s), "Quantity" = (%s) WHERE "Product_ID" = (%s)"""
+            query = """UPDATE product SET "Product_Name" = (%s), "Product_Category" = (%s), "Product_Subcategory" = (%s) WHERE "Product_ID" = (%s)"""
 
-            cur.execute(query, (info[1], info[2], info[3], info[4], info[0]))
+            cur.execute(query, (info[1], info[2], info[3], info[0]))
 
     elif choise == 4:
         #order
 
         query = """SELECT * FROM "orderInfo" WHERE "Order_ID" = %s AND "Product_ID" = %s"""
-        cur.execute(query, (info[0], info[8]))
+        cur.execute(query, (info[0], info[9]))
 
         records = cur.fetchall()
         
         if len(records) == 0:
             print("Order with this ID and product doesn't exist")
         else:
-            query = """UPDATE "orderInfo" SET "Unit_Price" = (%s), "Discount_Percentage" = (%s), "Sales_Amount" = (%s), "Cost_Amount" = (%s), "Profit" = (%s), "Order_Year" = (%s), "Sales_Channel" = (%s) WHERE "Order_ID" = (%s) AND "Product_ID" = (%s)"""
-            cur.execute(query, (info[1], info[2], info[3], info[4], info[5], info[6], info[7], info[0], info[8]))
+            query = """UPDATE "orderInfo" SET "Unit_Price" = (%s), "Discount_Percentage" = (%s), "Sales_Amount" = (%s), "Cost_Amount" = (%s), "Profit" = (%s), "Order_Year" = (%s), "Sales_Channel" = (%s), "Quantity" = (%s) WHERE "Order_ID" = (%s) AND "Product_ID" = (%s)"""
+            cur.execute(query, (info[1], info[2], info[3], info[4], info[5], info[6], info[7], info[8], info[0], info[9]))
 
     conn.commit()
     connectionClose(conn)
@@ -225,7 +238,6 @@ def createTables():
     Product_Name TEXT,
     Product_Category TEXT,
     Product_Subcategory TEXT,
-    Quantity INTEGER
     )
     """)
 
@@ -240,6 +252,7 @@ def createTables():
     Profit NUMERIC,
     Order_Year INTEGER,
     Sales_Channel TEXT,
+    Quantity INTEGER
     )
     """)
 

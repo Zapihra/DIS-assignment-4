@@ -106,9 +106,8 @@ Customer_Rating, Inventory_Level, Order_Year")
                 product_Name = input("Product_Name: ")
                 product_Category = input("Product_Category: ")
                 product_Subcategory = input("Product_Subcategory: ")
-                quantity = int(input("Quantity: "))
 
-                postgre.postgreWrite(choise2, [product_ID, product_Name, product_Category, product_Subcategory, quantity])
+                postgre.postgreWrite(choise2, [product_ID, product_Name, product_Category, product_Subcategory])
 
             elif (choise2 == 4):
                 transaction_ID = input("Transaction_ID: ")
@@ -139,8 +138,9 @@ Customer_Rating, Inventory_Level, Order_Year")
                 profit = float(input("Profit: "))
                 order_Year = int(input("Order_Year: "))
                 sales_Channel = input("Sales_Channel: ")
+                quantity = int(input("Quantity: "))
 
-                postgre.postgreWrite(choise2, [order_ID,unit_Price,discount_Percentage,sales_Amount,cost_Amount,profit, order_Year, sales_Channel, product_ID])
+                postgre.postgreWrite(choise2, [order_ID,unit_Price,discount_Percentage,sales_Amount,cost_Amount,profit, order_Year, sales_Channel, quantity, product_ID])
             
             elif (choise2 == 6):
                 print("Reading from file and adding to database is not implemented yet")
@@ -163,14 +163,14 @@ Customer_Rating, Inventory_Level, Order_Year")
 
                         mongo.mongodbWrite(2, [row["Store_ID"], row["Store_Name"], row["Country"], row["Region"], row["City"]])
                         
-                        postgre.postgreWrite(3, [row["Product_ID"], row["Product_Name"], row["Product_Category"], row["Product_Subcategory"], row["Quantity"]])
+                        postgre.postgreWrite(3, [row["Product_ID"], row["Product_Name"], row["Product_Category"], row["Product_Subcategory"]])
 
                         mongo.mongodbWrite(4, [row["Transaction_ID"], row["Store_ID"], row["Product_ID"], row["Payment_Method"], row["Order_Status"], \
                                                row["Shipping_Method"], row["Delivery_Days"], row["Return_Flag"], row["Return_Reason"], row["Sales_Representative"], \
                                                 row["Promotion_Code"], row["Customer_Rating"], row["Inventory_Level"]])
 
                         postgre.postgreWrite(5, [row["Order_ID"], row["Unit_Price"], row["Discount_Percentage"], row["Sales_Amount"], row["Cost_Amount"], \
-                                                 row["Profit"], row["Order_Year"], row["Sales_Channel"], row["Product_ID"]])
+                                                 row["Profit"], row["Order_Year"], row["Sales_Channel"], row["Quantity"], row["Product_ID"]])
 
             
 
@@ -216,9 +216,8 @@ Customer_Rating, Inventory_Level, Order_Year")
                 product_Name = input("New Product_Name: ")
                 product_Category = input("New Product_Category: ")
                 product_Subcategory = input("New Product_Subcategory")
-                quantity = input("New Quantity: ")
 
-                postgre.postgreUpdate(choise2, [product_ID, product_Name, product_Category, product_Subcategory, quantity])
+                postgre.postgreUpdate(choise2, [product_ID, product_Name, product_Category, product_Subcategory])
 
             elif (choise2 == 3):
                 store_ID = input("Store_ID: ")
@@ -240,8 +239,9 @@ Customer_Rating, Inventory_Level, Order_Year")
                 profit = float(input("Profit: "))
                 order_Year = int(input("Order_Year: "))
                 sales_Channel = input("Sales_Channel: ")
+                quantity = input("New Quantity: ")
 
-                postgre.postgreUpdate(choise2, [order_ID,unit_Price,discount_Percentage,sales_Amount,cost_Amount,profit, order_Year, sales_Channel, product_ID])
+                postgre.postgreUpdate(choise2, [order_ID,unit_Price,discount_Percentage,sales_Amount,cost_Amount,profit, order_Year, sales_Channel, quantity, product_ID])
 
             elif (choise2 == 5):
                 

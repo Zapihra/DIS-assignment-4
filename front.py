@@ -5,6 +5,8 @@ import csv
 def main():
     loop = True
 
+    postgre.createTables()
+
     while(loop == True):
         print("What do you want to do?")
         print("1) Search databases")
@@ -146,7 +148,7 @@ Customer_Rating, Inventory_Level, Order_Year")
 
                 #####
                 #####
-                #generated with AI -> ChatGPT
+                #generated with ChatGPT
                 
                 with open(newFile, "r", newline="", encoding="utf-8") as file:
                     reader = csv.DictReader(file)
@@ -170,9 +172,6 @@ Customer_Rating, Inventory_Level, Order_Year")
                         postgre.postgreWrite(5, [row["Order_ID"], row["Unit_Price"], row["Discount_Percentage"], row["Sales_Amount"], row["Cost_Amount"], \
                                                  row["Profit"], row["Order_Year"], row["Sales_Channel"], row["Product_ID"]])
 
-                        
-                        if i == 20:
-                            break
             
 
         elif(choise == 3):

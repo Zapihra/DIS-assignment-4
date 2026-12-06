@@ -208,3 +208,66 @@ def postgreDelete(choise, ID1, ID2):
     connectionClose(conn)
 
     return
+
+def createTables():
+
+    conn = connectionOpen()
+    cur = conn.cursor()
+
+    #####
+    #####
+
+    #Created with ChatGPT but the code is slightly changed
+
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS product (
+    Product_ID TEXT,
+    Product_Name TEXT,
+    Product_Category TEXT,
+    Product_Subcategory TEXT,
+    Quantity INTEGER
+    )
+    """)
+
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS orderInfo (
+    Order_ID TEXT,
+    Product_ID TEXT,
+    Unit_Price NUMERIC,
+    Discount_Percentage NUMERIC,
+    Sales_Amount NUMERIC,
+    Cost_Amount NUMERIC,
+    Profit NUMERIC,
+    Order_Year INTEGER,
+    Sales_Channel TEXT,
+    )
+    """)
+
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS transactionInfo (
+    Transaction_ID TEXT,
+    Store_ID TEXT,
+    Product_ID TEXT,
+    Payment_Method TEXT,
+    Order_Status TEXT,
+    Shipping_Method TEXT,
+    Delivery_Days INTEGER,
+    Return_Flag TEXT,
+    Return_Reason TEXT,
+    Sales_Representative TEXT,
+    Promotion_Code TEXT,
+    Customer_Rating NUMERIC,
+    Inventory_Level INTEGER,
+    )
+    """)
+
+    conn.commit()
+
+    #####
+    #####
+    cur.close()
+    connectionClose(conn)
+
+
+
+

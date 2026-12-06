@@ -2,6 +2,7 @@ import psycopg2
 import sys
 
 def connectionOpen():
+    #opening connection to postgres
     conn_string = "host='localhost' dbname='SalesData' user='postgres' password='password'"
 
     try:
@@ -13,30 +14,17 @@ def connectionOpen():
         raise Exception(e)    
 
 def connectionClose(conn):
-    
+    # closing connection
     conn.close()
-    return
-
-def fetchInfo(conn):
-    cursor = conn.cursor()
-    
-    cursor.execute("SELECT * FROM public." +  + "s")
-    
-    records = cursor.fetchall()
-
-    for record in records:
-        print(record)
-    cursor.close()
-    return
-        
+    return       
 
 def postgreRead(productInfo, orderInfo, transactionInfo):
 
     conn = connectionOpen()
     cursor = conn.cursor()
 
-    #cursor.execute("SELECT * FROM public.product")
-
+    
+    #finding out if what is wanted to read from postgre
     if productInfo != "":
         idCheck = productInfo.split("P")
             
@@ -52,7 +40,8 @@ def postgreRead(productInfo, orderInfo, transactionInfo):
         cursor.execute("""SELECT * FROM "orderInfo" WHERE "Order_ID" = (%s)""", (orderInfo,))
 
     records = cursor.fetchall()
-    
+
+    #printing records
     if len(records) == 1:
         print(records)
 
@@ -69,28 +58,30 @@ def postgeReadWide(searchInfo, searchValue):
 
     conn = connectionOpen()
     cursor = conn.cursor()
-    listOfHeadersTransactionInfo = [
+    listOfHeadersTransactionInfo = [ #transaction headers
         "Transaction_ID", "Store_ID", "Payment_Method", 
         "Order_Status", "Shipping_Method", "Delivery_Days",
         "Return_Flag", "Return_Reason", "Sales_Representative", "Promotion_Code",
         "Customer_Rating", "Inventory_Level"]
 
-    listOfHeadersProduct = [
+    listOfHeadersProduct = [ #product headers
         "Product_ID","Product_Name", "Product_Category", "Product_Subcategory"]
 
-    listOfHeadersOrderInfo = [
+    listOfHeadersOrderInfo = [ #order headers
         "Order_ID", "Unit_Price", "Discount_Percentage", "Sales_Amount", "Cost_Amount",
         "Profit", "Order_Year", "Sales_Channel", "Quantity"]
 
     listOfIntegerHeaders = ["Quantity", "Order_Year"]
 
+    #finding out if search value is integer, float or string
     if searchValue.isdigit() and searchInfo in listOfIntegerHeaders:
         searchValue = int(searchValue)
     elif searchValue.isdigit():
         searchValue = float(searchValue)
 
+    #printing what is found about the header
     if searchInfo in listOfHeadersTransactionInfo:
-        
+        #header found in transaction
         query = """SELECT * FROM "transactionInfo" WHERE "{searchInfo}" = %s""".format(searchInfo=searchInfo)
         cursor.execute(query, (searchValue,))
 
@@ -103,7 +94,7 @@ def postgeReadWide(searchInfo, searchValue):
                 print(record)
 
     if searchInfo in listOfHeadersProduct:
-
+        #header found in product
         query = """SELECT * FROM product WHERE "{searchInfo}" = %s""".format(searchInfo=searchInfo)
         cursor.execute(query, (searchValue,)) 
 
@@ -116,7 +107,7 @@ def postgeReadWide(searchInfo, searchValue):
                 print(record)
 
     if searchInfo in listOfHeadersOrderInfo:
-
+        #header found in order
         query = """SELECT * FROM "orderInfo" WHERE "{searchInfo}" = %s""".format(searchInfo=searchInfo)
         cursor.execute(query, (searchValue))
 
@@ -135,10 +126,12 @@ def postgeReadWide(searchInfo, searchValue):
     return
 
 def postgreWrite(choise, info):
+    #writing to postgres
     conn = connectionOpen()
     cursor = conn.cursor()
 
     if choise == 3:
+        #adding new product if it doesn't exist
         query = """SELECT * FROM product WHERE "Product_ID" = %s"""
         cursor.execute(query, (info[0],))
     
@@ -153,6 +146,7 @@ def postgreWrite(choise, info):
             conn.commit()
 
     if choise == 5:
+        #adding new order if it doesn't already exist
         query = """SELECT * FROM "orderInfo" WHERE "Order_ID" = (%s) AND "Product_ID" = (%s)"""
         cursor.execute(query, (info[0], info[9]))
 
@@ -173,6 +167,7 @@ def postgreWrite(choise, info):
 def postgreUpdate(choise, info):
     conn = connectionOpen()
     cur = conn.cursor()
+    #updating postgres
 
     if choise == 2:
         #Product
@@ -227,7 +222,7 @@ def postgreDelete(choise, ID1, ID2):
     return
 
 def createTables():
-
+    #creating tables to postgres if they aren't there
     conn = connectionOpen()
     cur = conn.cursor()
 

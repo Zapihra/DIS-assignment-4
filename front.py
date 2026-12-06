@@ -23,7 +23,7 @@ def main():
            loop = False 
 
         elif (choise == 1):
-            print("1) Both")
+            print("1) Both") 
             print("2) MongoDB (Customer data, Store data and Transaction data)")
             print("3) PostgreSQL (Product data, Order data and Transaction data)")
 
@@ -33,6 +33,7 @@ def main():
                        
 
             if (choise2 == 1):
+                #searching from both databases with any header
 
                 print("What do you want to search for? ")
                 print("Transaction_ID, Order_ID, Customer_ID, Customer_Name	\n \
@@ -52,6 +53,7 @@ Customer_Rating, Inventory_Level, Order_Year")
                 mongo.mongodbReadWide(searchInfo, searchValue)
 
             elif (choise2 == 2):  
+                # searching from mongodb database for customer, store or transaction info
                 print("If you do not want to search, just press enter") 
                 customerInfo = input("Give customer name or customer id: ")
                 storeInfo = input("Give store name or store id: ")
@@ -60,7 +62,7 @@ Customer_Rating, Inventory_Level, Order_Year")
                 mongo.mongodbRead(customerInfo, storeInfo, transactionInfo)
 
             elif (choise2 == 3):
-
+                # searching from postgres for product, order or transaction
                 print("If you do not want to search, just press enter")
                 productInfo = input("Give product name or product id: ")
                 orderInfo = input("Give order id: ")
@@ -80,6 +82,7 @@ Customer_Rating, Inventory_Level, Order_Year")
             choise2 = int(input("What do you want to add? "))
 
             if (choise2 == 1):
+                #adding customer
                 order_id = input("Order_ID:")
                 customer_id = input("Customer_ID: ")
                 customer_name = input("Customer_Name: ")
@@ -93,6 +96,7 @@ Customer_Rating, Inventory_Level, Order_Year")
                 mongo.mongodbWrite(choise2,[order_id, customer_id, customer_name, customer_age, customer_gender, customer_segment, order_date, order_time, transaction_id])
 
             elif (choise2 == 2):
+                #adding store
                 store_ID = input("Store_ID: ")
                 store_Name = input("Store_Name: ")
                 country = input("Country: ")
@@ -102,6 +106,7 @@ Customer_Rating, Inventory_Level, Order_Year")
                 mongo.mongodbWrite(choise2, [store_ID, store_Name, country, region, city])
 
             elif (choise2 == 3):
+                #adding product
                 product_ID = input("Product_ID: ")
                 product_Name = input("Product_Name: ")
                 product_Category = input("Product_Category: ")
@@ -110,6 +115,7 @@ Customer_Rating, Inventory_Level, Order_Year")
                 postgre.postgreWrite(choise2, [product_ID, product_Name, product_Category, product_Subcategory])
 
             elif (choise2 == 4):
+                #adding transaction
                 transaction_ID = input("Transaction_ID: ")
                 store_ID = input("Store_ID: ")
                 product_ID = input("Product_ID: ")
@@ -128,7 +134,7 @@ Customer_Rating, Inventory_Level, Order_Year")
                                              shipping_Method, delivery_Days, return_Flag, return_Reason, sales_Representative, promotion_Code, customer_Rating, inventory_Level])
 
             elif (choise2 == 5):
-
+                #adding order
                 order_ID = input("Order_ID:")
                 product_ID = input("Product_ID: ")
                 unit_Price = float(input("Unit_Price: "))
@@ -143,7 +149,7 @@ Customer_Rating, Inventory_Level, Order_Year")
                 postgre.postgreWrite(choise2, [order_ID,unit_Price,discount_Percentage,sales_Amount,cost_Amount,profit, order_Year, sales_Channel, quantity, product_ID])
             
             elif (choise2 == 6):
-                print("Reading from file and adding to database is not implemented yet")
+                # read from csv file and adding the data to the databases
                 newFile = input("Give csv file name with its location: ")
 
                 #####
@@ -152,29 +158,35 @@ Customer_Rating, Inventory_Level, Order_Year")
                 
                 with open(newFile, "r", newline="", encoding="utf-8") as file:
                     reader = csv.DictReader(file)
-                    i = 0
+                    #i = 0   if wanted the limiter can be added by deleting the commenting on i variables
                     for row in reader:
                 
                 #####
                 #####
-                        i = i + 1
+                        #i = i + 1
+
+                        #add customer
                         mongo.mongodbWrite(1, [row["Order_ID"], row["Customer_ID"], row["Customer_Name"], row["Customer_Age"], \
                                                row["Customer_Gender"], row["Customer_Segment"], row["Order_Date"], row["Order_Time"], row["Transaction_ID"]])
 
+                        #add store
                         mongo.mongodbWrite(2, [row["Store_ID"], row["Store_Name"], row["Country"], row["Region"], row["City"]])
-                        
+
+                        #add product
                         postgre.postgreWrite(3, [row["Product_ID"], row["Product_Name"], row["Product_Category"], row["Product_Subcategory"]])
 
+                        #add transaction
                         mongo.mongodbWrite(4, [row["Transaction_ID"], row["Store_ID"], row["Product_ID"], row["Payment_Method"], row["Order_Status"], \
                                                row["Shipping_Method"], row["Delivery_Days"], row["Return_Flag"], row["Return_Reason"], row["Sales_Representative"], \
                                                 row["Promotion_Code"], row["Customer_Rating"], row["Inventory_Level"]])
 
+                        #add order
                         postgre.postgreWrite(5, [row["Order_ID"], row["Unit_Price"], row["Discount_Percentage"], row["Sales_Amount"], row["Cost_Amount"], \
                                                  row["Profit"], row["Order_Year"], row["Sales_Channel"], row["Quantity"], row["Product_ID"]])
 
 
-                        if i == 100:
-                            break
+                        #if i == 100:
+                        #    break
             
 
         elif(choise == 3):
@@ -188,7 +200,7 @@ Customer_Rating, Inventory_Level, Order_Year")
             choise2 = int(input())
 
             if (choise2 == 1):
-
+                #modify customer
                 customer_ID = input("What is the customers ID you want to modify? ")
 
                 print("1) Add new Transaction_ID, Order_ID, Order_Date and Order_Time to customer")
@@ -197,6 +209,7 @@ Customer_Rating, Inventory_Level, Order_Year")
                 choise3 = int(input("What do you want to do? "))
 
                 if (choise3 == 1):
+                    #adding multiple orders and transactions to a customer
                     transaction_ID = input("New Transaction_ID: ")
                     order_ID = input("New Order_ID: ")
                     order_Date = input("New Order_Date: ")
@@ -205,6 +218,7 @@ Customer_Rating, Inventory_Level, Order_Year")
                     mongo.mongodbUpdate(choise2, choise3, [customer_ID, transaction_ID, order_ID, order_Date, order_Time])
 
                 elif (choise3 == 2):
+                    #changing customer information
                     new_customer_name = input("New Customer_Name: ")
                     new_customer_age = int(input("New Customer_Age: "))
                     new_customer_gender = input("New Customer_Gender: ")
@@ -215,6 +229,7 @@ Customer_Rating, Inventory_Level, Order_Year")
 
             elif (choise2 == 2):
 
+                #updating product
                 product_ID = input("What is the Product ID you want to modify?")
                 product_Name = input("New Product_Name: ")
                 product_Category = input("New Product_Category: ")
@@ -223,6 +238,8 @@ Customer_Rating, Inventory_Level, Order_Year")
                 postgre.postgreUpdate(choise2, [product_ID, product_Name, product_Category, product_Subcategory])
 
             elif (choise2 == 3):
+
+                #updating store
                 store_ID = input("Store_ID: ")
                 store_Name = input("Store_Name: ")
                 country = input("Country: ")
@@ -233,6 +250,7 @@ Customer_Rating, Inventory_Level, Order_Year")
 
             elif (choise2 == 4):
 
+                #updating orderInfo
                 order_ID = input("What is the Order_ID you want to modify: ")
                 product_ID = input("What is the Product_ID you want to modify: ")
                 unit_Price = float(input("Unit_Price: "))
@@ -247,7 +265,8 @@ Customer_Rating, Inventory_Level, Order_Year")
                 postgre.postgreUpdate(choise2, [order_ID,unit_Price,discount_Percentage,sales_Amount,cost_Amount,profit, order_Year, sales_Channel, quantity, product_ID])
 
             elif (choise2 == 5):
-                
+
+                #updating transaction
                 transaction_ID = input("Give the wanted Transaction_ID: ")
                 product_ID = input("Give the wanted Product_ID")
                 print("1) Change order_status, shipping method, delivery days, return flag and return reason")
@@ -256,7 +275,7 @@ Customer_Rating, Inventory_Level, Order_Year")
                 choise3 = int(input("What do you want to change? "))
                 
                 if choise3 == 1:
-                    
+                    #more likely to be changed in transaction
                     order_Status = input("Order_Status: ")
                     shipping_Method = input("Shipping_Method: ")
                     delivery_Days = float(input("Delivery_Days: "))
@@ -266,7 +285,7 @@ Customer_Rating, Inventory_Level, Order_Year")
                     mongo.mongodbUpdate(choise2, choise3, [transaction_ID, product_ID, order_Status, shipping_Method, delivery_Days, return_Flag, return_Reason])
 
                 elif choise3 == 2:
-
+                    #more rare to be changed after purchase
                     payment_Method = input("Payment_Method: ")
                     sales_Representative = input("Sales_Representative: ")
                     promotion_Code = input("Promotion_Code: ")
@@ -286,27 +305,32 @@ Customer_Rating, Inventory_Level, Order_Year")
             choise2 = int(input("What do you want to do? "))
 
             if choise2 == 1:
+                #delete customer
                 customer_ID = input("Give customer ID: ")
 
                 mongo.mongodbDelete(choise2, customer_ID, None)
 
             elif choise2 == 2:
+                #delete store
                 store_ID = input("Give store ID: ")
 
                 mongo.mongodbDelete(choise2, store_ID, None)
 
             elif choise2 == 3:
+                #delete product
                 product_ID = input("Give product_ID: ")
 
                 postgre.postgreDelete(choise2, product_ID, None)
 
             elif choise2 == 4:
+                #delete transaction
                 transaction_ID = input("Give transaction_ID: ")
                 product_ID = input("Give product_ID: ")
 
                 mongo.mongodbDelete(choise2, transaction_ID, product_ID)
 
             elif choise2 == 5:
+                #delete order
                 order_ID = input("Give order_ID: ")
                 product_ID = input("Give product_ID: ")
 

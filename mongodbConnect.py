@@ -98,7 +98,8 @@ def mongodbWrite(choise, info):
 
         res = list(col.find({"Store_ID": info[0]}))
         if len(res) > 0:
-            print("Store already exists in database")
+            #print("Store already exists in database")
+            pass
         else:
             col.insert_one({"Store_ID": info[0], "Store_Name": info[1], "Country": info[2], "Region": info[3], "City": info[4]})
 
@@ -107,7 +108,7 @@ def mongodbWrite(choise, info):
 
         if len(res) > 0:
             print("Transaction already exists in database")
-            print("Modify transaction by using modify data")
+            #print("Modify transaction by using modify data")
         else:
             col.insert_one({"Transaction_ID": info[0], "Store_ID": info[1], "Product_ID": info[2], "Payment_Method": info[3], "Order_Status": info[4], "Shipping_Method": info[5], "Delivery_Days": info[6], "Return_Flag": info[7], "Return_Reason": info[8], "Sales_Representative": info[9], "Promotion_Code": info[10], "Customer_Rating": info[11], "Inventory_Level": info[12]})
     

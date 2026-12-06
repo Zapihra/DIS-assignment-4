@@ -63,7 +63,7 @@ Customer_Rating, Inventory_Level, Order_Year")
 
                 print("If you do not want to search, just press enter")
                 productInfo = input("Give product name or product id: ")
-                orderInfo = input("Give order id or product id: ")
+                orderInfo = input("Give order id: ")
                 transactionInfo = input("Give transaction id: ")
 
                 postgre.postgreRead(productInfo, orderInfo, transactionInfo)
@@ -116,7 +116,7 @@ Customer_Rating, Inventory_Level, Order_Year")
                 payment_Method = input("Payment_Method: ")
                 order_Status = input("Order_Status: ")
                 shipping_Method = input("Shipping_Method: ")
-                delivery_Days = int(input("Delivery_Days: "))
+                delivery_Days = float(input("Delivery_Days: "))
                 return_Flag = input("Return_Flag: ")
                 return_Reason = input("Return_Reason: ")
                 sales_Representative = input("Sales_Representative: ")
@@ -172,6 +172,9 @@ Customer_Rating, Inventory_Level, Order_Year")
                         postgre.postgreWrite(5, [row["Order_ID"], row["Unit_Price"], row["Discount_Percentage"], row["Sales_Amount"], row["Cost_Amount"], \
                                                  row["Profit"], row["Order_Year"], row["Sales_Channel"], row["Quantity"], row["Product_ID"]])
 
+
+                        if i == 100:
+                            break
             
 
         elif(choise == 3):
@@ -256,7 +259,7 @@ Customer_Rating, Inventory_Level, Order_Year")
                     
                     order_Status = input("Order_Status: ")
                     shipping_Method = input("Shipping_Method: ")
-                    delivery_Days = int(input("Delivery_Days: "))
+                    delivery_Days = float(input("Delivery_Days: "))
                     return_Flag = input("Return_Flag: ")
                     return_Reason = input("Return_Reason: ")
 

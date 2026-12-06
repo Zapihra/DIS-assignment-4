@@ -82,7 +82,7 @@ def postgeReadWide(searchInfo, searchValue):
         "Order_ID", "Unit_Price", "Discount_Percentage", "Sales_Amount", "Cost_Amount",
         "Profit", "Order_Year", "Sales_Channel", "Quantity"]
 
-    listOfIntegerHeaders = ["Quantity", "Delivery_Days","Inventory_Level", "Order_Year"]
+    listOfIntegerHeaders = ["Quantity", "Order_Year"]
 
     if searchValue.isdigit() and searchInfo in listOfIntegerHeaders:
         searchValue = int(searchValue)
@@ -144,11 +144,13 @@ def postgreWrite(choise, info):
     
         records = cursor.fetchall()
                 
-        if len(records) > 1:
-            print("Product with this ID already exists")
+        if len(records) >= 1:
+            connectionClose(conn)
+            return
         else:
             cursor.execute("""INSERT INTO product ("Product_ID", "Product_Name", "Product_Category", "Product_Subcategory") VALUES (%s, %s, %s, %s)""",
-            (info[0], info[1], info[2], info[3], info[4]))
+            (info[0], info[1], info[2], info[3]))
+            conn.commit()
 
     if choise == 5:
         query = """SELECT * FROM "orderInfo" WHERE "Order_ID" = (%s) AND "Product_ID" = (%s)"""
@@ -156,13 +158,15 @@ def postgreWrite(choise, info):
 
         records = cursor.fetchall()
 
-        if len(records) > 1:
-            print("Order with this ID and product already exists")
+        if len(records) >= 1:
+            #print("Order with this ID and product already exists")
+            connectionClose(conn)
+            return
         else:
             cursor.execute("""INSERT INTO "orderInfo" ("Order_ID", "Unit_Price", "Discount_Percentage", "Sales_Amount", "Cost_Amount", "Profit", "Order_Year", "Sales_Channel", "Quantity", "Product_ID") \
                 VALUES ((%s), (%s), (%s), (%s), (%s), (%s), (%s), (%s), (%s), (%s))""", (info[0], info[1], info[2], info[3], info[4], info[5], info[6], info[7], info[8], info[9]))
-
-    conn.commit()
+            conn.commit()
+    
     connectionClose(conn)
     return
 
@@ -234,43 +238,43 @@ def createTables():
 
     cur.execute("""
     CREATE TABLE IF NOT EXISTS product (
-    Product_ID TEXT,
-    Product_Name TEXT,
-    Product_Category TEXT,
-    Product_Subcategory TEXT,
+    "Product_ID" TEXT,
+    "Product_Name" TEXT,
+    "Product_Category" TEXT,
+    "Product_Subcategory" TEXT
     )
     """)
 
     cur.execute("""
-    CREATE TABLE IF NOT EXISTS orderInfo (
-    Order_ID TEXT,
-    Product_ID TEXT,
-    Unit_Price NUMERIC,
-    Discount_Percentage NUMERIC,
-    Sales_Amount NUMERIC,
-    Cost_Amount NUMERIC,
-    Profit NUMERIC,
-    Order_Year INTEGER,
-    Sales_Channel TEXT,
-    Quantity INTEGER
+    CREATE TABLE IF NOT EXISTS "orderInfo" (
+    "Order_ID" TEXT,
+    "Product_ID" TEXT,
+    "Unit_Price" NUMERIC,
+    "Discount_Percentage" NUMERIC,
+    "Sales_Amount" NUMERIC,
+    "Cost_Amount" NUMERIC,
+    "Profit" NUMERIC,
+    "Order_Year" INTEGER,
+    "Sales_Channel" TEXT,
+    "Quantity" INTEGER
     )
     """)
 
     cur.execute("""
-    CREATE TABLE IF NOT EXISTS transactionInfo (
-    Transaction_ID TEXT,
-    Store_ID TEXT,
-    Product_ID TEXT,
-    Payment_Method TEXT,
-    Order_Status TEXT,
-    Shipping_Method TEXT,
-    Delivery_Days INTEGER,
-    Return_Flag TEXT,
-    Return_Reason TEXT,
-    Sales_Representative TEXT,
-    Promotion_Code TEXT,
-    Customer_Rating NUMERIC,
-    Inventory_Level INTEGER,
+    CREATE TABLE IF NOT EXISTS "transactionInfo" (
+    "Transaction_ID" TEXT,
+    "Store_ID" TEXT,
+    "Product_ID" TEXT,
+    "Payment_Method" TEXT,
+    "Order_Status" TEXT,
+    "Shipping_Method" TEXT,
+    "Delivery_Days" NUMERIC,
+    "Return_Flag" TEXT,
+    "Return_Reason" TEXT,
+    "Sales_Representative" TEXT,
+    "Promotion_Code" TEXT,
+    "Customer_Rating" NUMERIC,
+    "Inventory_Level" NUMERIC
     )
     """)
 

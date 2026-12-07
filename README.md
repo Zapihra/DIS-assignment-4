@@ -38,52 +38,62 @@ Customer, Store and transactionInfo is in mongodb database
 product, orderInfo and transactionInfo is in postgreSql database
 
 ##### **Customer**
-Transaction_ID          text
-Order_ID                text
-Customer_ID             text
-Customer_Name           text
-Customer_Age            int
-Customer_Gender         text
-Customer_Segment        text
-Order_Date              date
-Order_Time              time
+Header             |     value
+------------------ | ----------  
+Transaction_ID     |     text
+Order_ID           |     text
+Customer_ID        |     text
+Customer_Name      |     text
+Customer_Age       |     int
+Customer_Gender    |     text
+Customer_Segment   |     text
+Order_Date         |     date
+Order_Time         |     time
 
 ##### **Store**
-Store_ID                text
-Store_Name              text
-Country                 text
-Region                  text
-City                    text
+Header             |     value
+------------------ | ---------- 
+Store_ID           |     text
+Store_Name         |     text
+Country            |     text
+Region             |     text
+City               |     text
 
 ##### **product**
-Product_ID              text
-Product_Name            text
-Product_Category        text
-Product_Subcategory     text
+Header              |     value
+------------------  | ---------- 
+Product_ID          |    text
+Product_Name        |    text
+Product_Category    |    text
+Product_Subcategory |    text
 
 ##### **orderInfo**
-Order_ID                text
-Product_ID              text
-Unit_Price              float
-Discount_Percentage     float
-Sales_Amount            float
-Cost_Amount             float
-Profit                  float
-Order_Year              int
-Sales_Channel           text
-Quantity                int
+Header              |     value
+------------------  | ---------- 
+Order_ID            |    text
+Product_ID          |    text
+Unit_Price          |    float
+Discount_Percentage |    float
+Sales_Amount        |    float
+Cost_Amount         |    float
+Profit              |    float
+Order_Year          |    int
+Sales_Channel       |    text
+Quantity            |    int
 
 ##### **transactionInfo**
-Transaction_ID          text
-Store_ID                text
-Product_ID              text
-Payment_Method          text
-Order_Status            text
-Shipping_Method         text
-Delivery_Days           float
-Return_Flag             text
-Return_Reason           text
-Sales_Representative    text
-Promotion_Code          text
-Customer_Rating         float
-Inventory_Level         float
+Header              |     value
+------------------  | ---------- 
+Transaction_ID      |    text
+Store_ID            |    text
+Product_ID          |    text
+Payment_Method      |    text
+Order_Status        |    text
+Shipping_Method     |    text
+Delivery_Days       |    float
+Return_Flag         |    text
+Return_Reason       |    text
+Sales_Representative |   text
+Promotion_Code       |   text
+Customer_Rating      |   float
+Inventory_Level      |   float
